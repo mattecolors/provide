@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en" class="page-explorer">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explorer - Provide</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=7bcb687058" />
+  <link rel="icon" href="favicon.svg?v=f0eeee9301" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png?v=f0eeee9301" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-180.png?v=f0eeee9301" type="image/png" sizes="180x180">
+  <link rel="apple-touch-icon" href="favicon-180.png?v=f0eeee9301">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-703D801SZX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-703D801SZX');
+  </script>
+</head>
+<body class="page-explorer">
+
+  <div id="app">
+
+    <aside id="sidebar">
+      <div id="sidebar-header">
+        <div class="sidebar-header-top">
+          <a href="index.html" class="sidebar-home-link" aria-label="Provide home">
+            <img class="sidebar-sprout nav-sprout" src="assets/provide-logo.png?v=44f1325ac1" alt="" width="32" height="32" decoding="async" />
+            <div id="logo-text">
+              <span class="logo-title">Provide</span>
+              <span class="logo-sub">Resource Access</span>
+            </div>
+          </a>
+          <div class="sidebar-header-tools">
+            <a class="sidebar-tool-btn help-211" href="tel:211" aria-label="Get help: call 2-1-1 (free, 24/7)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M8 3h3l1 5-2 1a12 12 0 0 0 5 5l1-2 5 1v3a2 2 0 0 1-2 2A16 16 0 0 1 6 5a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+              <span>2-1-1</span>
+            </a>
+            <a class="sidebar-tool-btn" href="how-to.html" aria-label="User Guide" title="User Guide">?</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="domain-switcher" class="domain-switcher">
+        <button
+          type="button"
+          id="domain-trigger"
+          class="domain-trigger"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="domain-menu"
+        >
+          <span class="domain-trigger-copy">
+            <span class="domain-trigger-eyebrow">Dashboard</span>
+            <span class="domain-trigger-value" id="domain-current-label">Food Access</span>
+          </span>
+          <svg class="domain-trigger-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="domain-menu" id="domain-menu" role="listbox" aria-label="Choose a dashboard" hidden>
+          <button type="button" class="domain-option is-active" data-domain="food" role="option" aria-selected="true">
+            <span class="domain-option-dot domain-dot-food" aria-hidden="true"></span>
+            <span class="domain-option-copy">
+              <span class="domain-option-name">Food Access</span>
+              <span class="domain-option-desc">SNAP, pantries, free meals, WIC</span>
+            </span>
+          </button>
+          <button type="button" class="domain-option" data-domain="water" role="option" aria-selected="false">
+            <span class="domain-option-dot domain-dot-water" aria-hidden="true"></span>
+            <span class="domain-option-copy">
+              <span class="domain-option-name">Clean Water</span>
+              <span class="domain-option-desc">Drinking water, well testing, bill help</span>
+            </span>
+          </button>
+          <button type="button" class="domain-option" data-domain="health" role="option" aria-selected="false">
+            <span class="domain-option-dot domain-dot-health" aria-hidden="true"></span>
+            <span class="domain-option-copy">
+              <span class="domain-option-name">Healthcare</span>
+              <span class="domain-option-desc">Health centers, clinics, pharmacies</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div id="search-section">
+        <div class="address-label-row">
+          <label class="field-label" for="address-input">Street or ZIP</label>
+          <button id="locate-btn" type="button" class="locate-btn" title="Use my current location">
+            <span class="locate-btn-icon" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="12" cy="11" r="2.25" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="locate-btn-text">Use my location</span>
+          </button>
+        </div>
+        <div id="zip-row">
+          <input
+            type="text"
+            id="address-input"
+            placeholder="Street or ZIP, like 28202"
+            autocomplete="street-address"
+            spellcheck="false"
+          />
+          <button id="search-btn" type="button">Find</button>
+        </div>
+        <span id="address-error" style="display:none" class="input-error"></span>
+        <p id="search-status" class="search-status" role="status" aria-live="polite" hidden></p>
+        <div id="radius-row">
+          <label class="field-label">How far</label>
+          <div id="radius-options">
+            <button class="radius-btn active" type="button" data-miles="2">2 mi</button>
+            <button class="radius-btn" type="button" data-miles="5">5 mi</button>
+            <button class="radius-btn" type="button" data-miles="10">10 mi</button>
+          </div>
+        </div>
+        <button type="button" class="mobile-filters-trigger" data-mobile-filters-open aria-expanded="true">
+          Filters &amp; layers
+          <span id="filters-change-count" class="filters-change-count" hidden>0</span>
+        </button>
+      </div>
+
+      <div id="sidebar-body">
+      <div id="filters-drawer-panel" class="mobile-drawer-panel is-open">
+        <div class="mobile-drawer-header mobile-only">
+          <span class="mobile-drawer-title">Filters &amp; layers</span>
+          <div class="mobile-drawer-actions">
+            <button type="button" class="mobile-drawer-close" data-close-drawer aria-label="Close filters">Done</button>
+          </div>
+        </div>
+
+      <div id="filter-section">
+        <label class="field-label">Show or hide</label>
+        <div id="filters">
+          <div class="filter-group" data-domain="food">
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="food" data-type="snap" checked />
+            <span class="filter-dot snap-dot"></span>
+            SNAP Retailers
+            <span class="info-tooltip" tabindex="0" aria-label="Stores that accept SNAP/EBT benefits. Indicates different types of them like supermarkets, grocery stores, and convenience stores.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">Stores that accept SNAP/EBT benefits. Indicates different types of them like supermarkets, grocery stores, and convenience stores.</span>
+            </span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="food" data-type="foodbank" checked />
+            <span class="filter-dot foodbank-dot"></span>
+            Food Pantries
+            <span class="info-tooltip" tabindex="0" aria-label="Free food distribution sites. Hours and eligibility vary; call ahead when possible.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">Free food distribution sites. Hours and eligibility vary; call ahead when possible.</span>
+            </span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="food" data-type="meal-all" checked />
+            <span class="filter-dot meal-all-dot"></span>
+            Free Meals (all ages)
+            <span class="info-tooltip" tabindex="0" aria-label="Sites serving free meals to anyone regardless of age. Includes soup kitchens and community meal programs.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">Sites serving free meals to anyone regardless of age. Includes soup kitchens and community meal programs.</span>
+            </span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="food" data-type="meal-under18" checked />
+            <span class="filter-dot meal-under18-dot"></span>
+            Summer Meals (under 18)
+            <span class="info-tooltip" tabindex="0" aria-label="Free summer meals for children and teens 18 and under. Default on in summer; CEP schools are a separate school-year layer.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">Free summer meal sites (SFSP/SSO) for kids and teens 18 and under. Active June-August. Sourced from NC DPI with USDA fill. CEP schools are a separate layer for the school year.</span>
+            </span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="food" data-type="cep" />
+            <span class="filter-dot cep-dot"></span>
+            CEP Schools
+            <span class="info-tooltip" tabindex="0" aria-label="Community Eligibility Provision schools: free breakfast and lunch for every enrolled student during the school year.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">NC schools in CEP: free breakfast and lunch for every enrolled student, no application. Active during the school year (Sep-May); greyed in summer.</span>
+            </span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="food" data-type="wic" checked />
+            <span class="filter-dot wic-dot"></span>
+            WIC Locations
+            <span class="info-tooltip" tabindex="0" aria-label="WIC clinics offering nutrition support for pregnant women, new mothers, and children under 5. Appointment usually required.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">WIC clinics offering nutrition support for pregnant women, new mothers, and children under 5. Appointment usually required.</span>
+            </span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="food" data-type="farmers" checked />
+            <span class="filter-dot farmers-dot"></span>
+            Farmers markets (EBT)
+            <span class="info-tooltip" tabindex="0" aria-label="Farmers markets that take SNAP EBT. A badge means a cited match program, such as Double Bucks.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">Farmers markets in the USDA SNAP retailer list. A badge means the market runs a cited match, such as Double Bucks. If we cannot cite a match, we do not show one.</span>
+            </span>
+          </label>
+          </div>
+
+          <div class="filter-group" data-domain="water" hidden>
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="water" data-type="water" checked />
+            <span class="filter-dot water-dot"></span>
+            Drinking Water
+            <span class="info-tooltip" tabindex="0" aria-label="Public drinking water sites: OpenStreetMap fixtures plus inferred venues such as libraries, parks, and campuses. Unverified sites are hollow markers.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">Public drinking water sites: OpenStreetMap fixtures plus inferred venues such as libraries, parks, and campuses. Filled markers are verified listings; hollow markers are inferred and aren't individually confirmed.</span>
+            </span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="water" data-type="water-well" checked />
+            <span class="filter-dot water-dot"></span>
+            Water Testing
+            <span class="info-tooltip" tabindex="0" aria-label="County health departments and labs that offer private well water testing. Private wells aren't covered by EPA drinking water regulations.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">County health departments and labs that offer private well water testing. Private wells aren't covered by EPA drinking water regulations. Testing is the only way to know what's in your water.</span>
+            </span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="water" data-type="water-utility" checked />
+            <span class="filter-dot water-utility-dot"></span>
+            Water Utility Offices
+            <span class="info-tooltip" tabindex="0" aria-label="Community water system offices: who to call about a bill, a shutoff, a boil-water advisory, or a taste or quality complaint.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">Offices of the community water systems that pipe water to homes. This is who to contact about a bill, a shutoff, a boil-water advisory, low pressure, or a taste, odor, or quality complaint. Ask for the latest Consumer Confidence Report.</span>
+            </span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="water" data-type="water-bill" checked />
+            <span class="filter-dot water-dot"></span>
+            Water Bill Help
+            <span class="info-tooltip" tabindex="0" aria-label="Local utility or county programs that may help with water bills. Call first to confirm current program availability.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">Local utility or county programs that may help with water bills. Call first to confirm current program availability before relying on this assistance. Coverage is sparse; call 2-1-1 for more options.</span>
+            </span>
+          </label>
+          <div class="filter-switch-wrap">
+          <label class="filter-item filter-item--switch">
+            <input type="checkbox" id="water-show-unverified" role="switch" checked />
+            <span class="switch-label">Show unverified locations</span>
+            <span class="info-tooltip" tabindex="0" aria-label="Unverified sites are inferred from venue type, such as libraries or rest areas. They aren't individually confirmed drinking water fixtures.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">Unverified sites are inferred from venue type (libraries, parks, campuses, rest areas, and similar). They appear as hollow markers. Turn off to show only verified water listings.</span>
+            </span>
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+          </label>
+          <div class="water-verification-legend">
+            <span class="legend-item">
+              <span class="filter-dot water-dot"></span>
+              Verified
+            </span>
+            <span class="legend-item">
+              <span class="filter-dot water-unverified-dot"></span>
+              Unverified (inferred)
+            </span>
+          </div>
+          </div>
+          </div>
+
+          <div class="filter-group" data-domain="health" hidden>
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="health" data-type="health-center" checked />
+            <span class="filter-dot health-center-dot"></span>
+            Community Health Centers
+            <span class="info-tooltip" tabindex="0" aria-label="Federally funded health centers (FQHCs). Required to treat patients regardless of ability to pay, on a sliding fee scale.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">Federally funded health centers (FQHCs) and look-alikes. Required to treat patients regardless of ability to pay, with fees on a sliding scale by income. Uninsured patients are accepted. Usually the right first stop.</span>
+            </span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="health" data-type="free-clinic" checked />
+            <span class="filter-dot free-clinic-dot"></span>
+            Free &amp; Charitable Clinics
+            <span class="info-tooltip" tabindex="0" aria-label="Clinics offering care at no charge or a small nominal fee, often volunteer-staffed.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">Clinics offering care at no charge or for a small nominal fee, often partly volunteer-staffed. Eligibility and hours vary widely; call before going.</span>
+            </span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="health" data-type="health-dept" checked />
+            <span class="filter-dot health-dept-dot"></span>
+            Health Departments
+            <span class="info-tooltip" tabindex="0" aria-label="County and district public health departments: immunizations, disease testing, maternal and child health.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">County and district public health departments. Immunizations, communicable disease testing, and maternal and child health services are usually offered on a sliding scale or at no cost.</span>
+            </span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="health" data-type="pharmacy" checked />
+            <span class="filter-dot pharmacy-dot"></span>
+            Pharmacies
+            <span class="info-tooltip" tabindex="0" aria-label="Pharmacies. Many fill prescriptions on discount programs and give routine vaccinations without an appointment.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">Pharmacies. Many fill prescriptions on discount programs and give routine vaccinations without an appointment. Community-mapped, so hours may be incomplete.</span>
+            </span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="health" data-type="urgent-care" checked />
+            <span class="filter-dot urgent-care-dot"></span>
+            Urgent Care
+            <span class="info-tooltip" tabindex="0" aria-label="Urgent care clinics. Usually cheaper than an emergency room for non-emergencies.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">Urgent care clinics. Usually much cheaper than an emergency room for non-emergencies. Ask for the self-pay rate up front if you are uninsured.</span>
+            </span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" class="filter-cb" data-domain="health" data-type="hospital" checked />
+            <span class="filter-dot hospital-dot"></span>
+            Hospitals &amp; ER
+            <span class="info-tooltip" tabindex="0" aria-label="Hospitals and emergency departments. Emergency rooms must screen and stabilize everyone regardless of ability to pay.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">Hospitals and emergency departments. Emergency rooms must screen and stabilize everyone regardless of ability to pay or insurance status (EMTALA). Ask about financial assistance or charity care before you leave.</span>
+            </span>
+          </label>
+          <div class="filter-switch-wrap">
+          <label class="filter-item filter-item--switch">
+            <input type="checkbox" id="health-show-unverified" role="switch" checked />
+            <span class="switch-label">Show community-mapped locations</span>
+            <span class="info-tooltip" tabindex="0" aria-label="Community-mapped facilities come from OpenStreetMap and aren't confirmed against a program registry.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">Health centers come from HRSA's federal registry and are verified. Pharmacies, hospitals, urgent care, free clinics, and health departments come from OpenStreetMap and appear as hollow markers. Turn this off to show only registry-verified locations.</span>
+            </span>
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+          </label>
+          <div class="water-verification-legend">
+            <span class="legend-item">
+              <span class="filter-dot health-center-dot"></span>
+              Registry-verified
+            </span>
+            <span class="legend-item">
+              <span class="filter-dot health-unverified-dot"></span>
+              Community-mapped
+            </span>
+          </div>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="scarcity-section" class="scarcity-section" aria-labelledby="scarcity-heading">
+        <h2 id="scarcity-heading" class="field-label">Map layer</h2>
+
+        <div class="tracker-group" data-domain="food">
+        <label class="scarcity-toggle">
+          <input type="checkbox" id="food-desert-toggle" class="scarcity-toggle-input" />
+          <span class="food-desert-label scarcity-toggle-title">Food Scarcity Tracker</span>
+          <span class="info-tooltip align-right" tabindex="0" aria-label="USDA 2019 data showing low-income census tracts with limited grocery access.">
+            <span class="info-icon">?</span>
+            <span class="info-bubble">USDA 2019 data showing low-income census tracts with limited grocery access.</span>
+          </span>
+          <span class="scarcity-badge">USDA</span>
+        </label>
+
+        <p class="scarcity-desc">
+          Census tract gradient for residents with low food access
+        </p>
+
+        <div id="food-desert-legend" class="scarcity-legend hidden" hidden>
+          <div class="food-desert-legend">
+            <div class="legend-title">Food Access Risk</div>
+            <div class="legend-gradient-bar"></div>
+            <div class="legend-labels">
+              <span>Low</span>
+              <span>Moderate</span>
+              <span>High</span>
+              <span>Severe</span>
+            </div>
+            <div class="legend-items">
+              <div class="legend-item">
+                <span class="legend-swatch" style="border: 2.5px solid #7f1d1d; background: transparent;"></span>
+                <span>USDA-designated food desert</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-swatch" style="background:#e5e7eb; border: 1px solid #94a3b8;"></span>
+                <span>No data available</span>
+              </div>
+            </div>
+            <div class="legend-source">Source: USDA Food Access Research Atlas, 2019</div>
+          </div>
+        </div>
+
+        </div>
+
+        <div class="tracker-group" data-domain="water" hidden>
+        <label class="scarcity-toggle">
+          <input type="checkbox" id="water-quality-toggle" class="scarcity-toggle-input" />
+          <span class="water-quality-label scarcity-toggle-title">Water Quality Tracker</span>
+          <span class="info-tooltip align-right" tabindex="0" aria-label="EPA drinking water violation data by community water system service area where available, with county estimates as fallback. Share of systems or violation intensity over the last 3 years.">
+            <span class="info-icon">?</span>
+            <span class="info-bubble">EPA drinking water violation data by community water system service area where available, with county estimates when boundaries are incomplete. Private wells aren't included.</span>
+          </span>
+          <span class="scarcity-badge">EPA</span>
+        </label>
+
+        <p class="scarcity-desc">
+          Per water system where service areas exist; county estimate otherwise
+        </p>
+
+        <div id="water-quality-legend" class="scarcity-legend hidden" hidden>
+          <div class="food-desert-legend">
+            <div class="legend-title">Drinking Water Risk</div>
+            <div class="water-legend-gradient-bar"></div>
+            <div class="legend-labels">
+              <span>Low</span>
+              <span>Moderate</span>
+              <span>High</span>
+              <span>Severe</span>
+            </div>
+            <div class="legend-items">
+              <div class="legend-item">
+                <span class="legend-swatch" style="background:#e5e7eb; border: 1px solid #94a3b8;"></span>
+                <span>No data available</span>
+              </div>
+            </div>
+            <div class="legend-source">Source: EPA SDWIS, last 3 compliance years</div>
+          </div>
+        </div>
+
+        </div>
+
+        <div class="tracker-group" data-domain="health" hidden>
+          <label class="scarcity-toggle">
+            <input type="checkbox" id="health-vulnerability-toggle" class="scarcity-toggle-input" />
+            <span class="health-vulnerability-label scarcity-toggle-title">Health Vulnerability Tracker</span>
+            <span class="info-tooltip align-right" tabindex="0" aria-label="CDC Social Vulnerability Index by census tract, with the number of safety-net healthcare providers inside each tract.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">CDC/ATSDR Social Vulnerability Index by census tract, built from Census estimates of income, education, disability, age, language, housing, and vehicle access. Each tract also reports how many sliding-scale or no-cost providers Provide maps inside it.</span>
+            </span>
+            <span class="scarcity-badge">CDC</span>
+          </label>
+
+          <p class="scarcity-desc">
+            Conditions that shape who gets sick and who can get care, by census tract
+          </p>
+
+          <div id="health-vulnerability-legend" class="scarcity-legend hidden" hidden>
+            <div class="food-desert-legend">
+              <div class="legend-title">Social Vulnerability</div>
+              <div class="health-legend-gradient-bar"></div>
+              <div class="legend-labels">
+                <span>Low</span>
+                <span>Moderate</span>
+                <span>High</span>
+                <span>Highest</span>
+              </div>
+              <div class="legend-items">
+                <div class="legend-item">
+                  <span class="legend-swatch" style="border: 2.5px solid #4c1d95; background: transparent;"></span>
+                  <span>Most vulnerable quartile with no safety-net provider</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-swatch" style="background:#e5e7eb; border: 1px solid #94a3b8;"></span>
+                  <span>Not scored (population too small)</span>
+                </div>
+              </div>
+              <div class="legend-source">Source: CDC/ATSDR SVI 2022 · Census ACS 2018-2022</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overlay-toggle-row" id="transit-toggle-row">
+          <label class="scarcity-toggle toggle-label" for="transit-toggle">
+            <input type="checkbox" id="transit-toggle" class="scarcity-toggle-input" />
+            <span class="toggle-text scarcity-toggle-title">NC bus routes</span>
+            <span class="info-tooltip align-right" tabindex="0" aria-label="NC transit routes within your search radius. Stop markers appear when zoomed in.">
+              <span class="info-icon">?</span>
+              <span class="info-bubble">NC transit routes within your search radius. Stop markers appear when zoomed in.</span>
+            </span>
+            <span id="transit-loading" style="display:none;" class="toggle-loading">Loading…</span>
+            <span id="transit-error" style="display:none;" class="toggle-error">Failed to load</span>
+            <span id="transit-no-search-msg" class="toggle-warning" style="display:none">
+              Enter a ZIP code first
+            </span>
+          </label>
+          <p class="scarcity-desc overlay-note">Loads on first use · stop markers appear at zoom 13+</p>
+        </div>
+      </section>
+
+      <div class="mobile-filters-prefs mobile-only">
+        <p class="mobile-filters-prefs-label">Display</p>
+        <div class="pref-controls">
+          <button type="button" class="pref-btn" data-theme-toggle aria-pressed="false">Dark mode</button>
+          <div class="font-size-controls" role="group" aria-label="Font size">
+            <button type="button" class="pref-btn font-scale-btn" data-font-scale-btn="normal" aria-pressed="true">A</button>
+            <button type="button" class="pref-btn font-scale-btn" data-font-scale-btn="large" aria-pressed="false">A+</button>
+            <button type="button" class="pref-btn font-scale-btn" data-font-scale-btn="xlarge" aria-pressed="false">A++</button>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div id="results-drawer-panel" class="mobile-drawer-panel">
+        <div class="mobile-drawer-header mobile-only">
+          <div class="mobile-results-grab" aria-hidden="true"></div>
+          <div class="mobile-drawer-header-row">
+          <span class="mobile-drawer-title">Results</span>
+          <div class="mobile-drawer-actions">
+            <button
+              type="button"
+              id="mobile-results-expand-btn"
+              class="mobile-drawer-expand results-expand-btn"
+              aria-label="Expand results"
+              aria-expanded="false"
+            >
+              <svg class="results-expand-icon mobile-drawer-expand-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M8 4H4v4M16 4h4v4M4 16v4h4M16 16h4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 8L4 4M16 8l4-4M8 16l-4 4M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <svg class="results-expand-collapse-icon mobile-drawer-collapse-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 8 4 4M16 8l4-4M8 16l-4 4M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button type="button" class="mobile-drawer-close" data-close-drawer aria-label="Close results">Done</button>
+          </div>
+          </div>
+        </div>
+
+      <div id="results-section">
+        <div id="results-header">
+          <div class="results-header-top">
+            <span class="field-label">Results</span>
+            <div class="results-view-toggle" role="group" aria-label="Which results to show" hidden>
+              <button type="button" id="results-view-all" aria-pressed="true">All</button>
+              <button type="button" id="results-view-saved" aria-pressed="false">Saved</button>
+            </div>
+            <div class="results-header-actions">
+              <span id="results-count">-</span>
+              <button
+                type="button"
+                id="desktop-results-expand-btn"
+                class="results-expand-btn desktop-only"
+                aria-label="Expand results"
+                aria-expanded="false"
+              >
+                <svg class="results-expand-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M8 4H4v4M16 4h4v4M4 16v4h4M16 16h4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M8 8L4 4M16 8l4-4M8 16l-4 4M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <svg class="results-expand-collapse-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M8 8 4 4M16 8l4-4M8 16l-4 4M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="results-utility-btns">
+            <button type="button" id="copy-link-btn" class="copy-link-btn" style="display:none">
+              Copy link
+              <span class="info-tooltip align-left" tabindex="0" aria-label="Copy a shareable link to this exact search: same ZIP, radius, and filters.">
+                <span class="info-icon">?</span>
+                <span class="info-bubble">Copy a shareable link to this exact search: same ZIP, radius, and filters.</span>
+              </span>
+            </button>
+            <button type="button" id="print-btn" class="copy-link-btn" style="display:none">
+              Print list
+              <span class="info-tooltip align-left" tabindex="0" aria-label="Print a formatted list of results to hand to a client.">
+                <span class="info-icon">?</span>
+                <span class="info-bubble">Print a formatted list of results to hand to a client.</span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div id="results-list">
+          <div id="results-placeholder">
+            <p>Type a street or ZIP to find food near you.</p>
+          </div>
+        </div>
+        <button type="button" class="snap-open-link" id="snap-open" hidden>Can I get SNAP? Check in 30 seconds →</button>
+      </div>
+      </div>
+      </div>
+
+      <footer id="sidebar-footer">
+        <div class="pref-controls">
+          <button type="button" id="theme-toggle" class="pref-btn" data-theme-toggle aria-pressed="false">Dark mode</button>
+          <div class="font-size-controls" role="group" aria-label="Font size">
+            <button type="button" class="pref-btn font-scale-btn" data-font-scale-btn="normal" aria-pressed="true">A</button>
+            <button type="button" class="pref-btn font-scale-btn" data-font-scale-btn="large" aria-pressed="false">A+</button>
+            <button type="button" class="pref-btn font-scale-btn" data-font-scale-btn="xlarge" aria-pressed="false">A++</button>
+          </div>
+        </div>
+        <p class="sidebar-privacy">
+          <span class="sidebar-privacy-line">
+            <span class="sidebar-privacy-lead">We don't need your name.</span>
+            <a class="sidebar-privacy-link" href="privacy.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Your privacy →
+            </a>
+          </span>
+        </p>
+      </footer>
+    </aside>
+
+    <div id="map-container">
+      <div id="map-frame">
+        <div id="map" role="region" aria-label="Food resource map"></div>
+        <div id="detail-panel" class="hidden" role="dialog" aria-modal="true" aria-labelledby="detail-name">
+          <div class="detail-identity">
+            <div class="detail-head">
+              <div id="detail-type-badge"></div>
+              <div class="detail-head-actions">
+                <button id="detail-save" type="button" class="save-heart" aria-pressed="false" aria-label="Save this place">
+                  <svg class="result-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>
+                </button>
+                <button id="detail-close" type="button" aria-label="Close details">&times;</button>
+              </div>
+            </div>
+            <h2 id="detail-name" tabindex="-1"></h2>
+            <p id="detail-address"></p>
+          </div>
+          <div id="detail-actions"></div>
+          <div id="detail-facts" hidden></div>
+          <div id="detail-about" hidden></div>
+          <p id="detail-source" class="detail-source-line" hidden></p>
+        </div>
+      </div>
+      <div id="map-gesture-hint" class="map-gesture-hint hidden" aria-hidden="true">Double-tap the map to search that location</div>
+
+      <div id="loading-overlay" class="hidden">
+        <div id="loading-inner">
+          <div id="loading-spinner"></div>
+          <p id="loading-text">Finding resources...</p>
+        </div>
+      </div>
+
+      <div id="stats-bar" class="hidden">
+        <div class="stats-group" data-domain="food">
+          <div class="stat-item" data-stat="snap">
+            <span class="stat-num">0</span>
+            <span class="stat-label">SNAP</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item" data-stat="food_bank">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Food Pantries</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item" data-stat="free_meals_all_ages">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Meals (all)</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item" data-stat="free_meals_under_18">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Meals (u18)</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item" data-stat="cep">
+            <span class="stat-num">0</span>
+            <span class="stat-label">CEP</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item" data-stat="wic">
+            <span class="stat-num">0</span>
+            <span class="stat-label">WIC</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item" data-stat="farmers_market">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Markets</span>
+          </div>
+        </div>
+
+        <div class="stats-group" data-domain="water" hidden>
+          <div class="stat-item" data-stat="water">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Drinking Water</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item" data-stat="water_well_testing">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Water Testing</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item" data-stat="water_utility">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Utility Offices</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item" data-stat="water_bill_help">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Bill Help</span>
+          </div>
+        </div>
+
+        <div class="stats-group" data-domain="health" hidden>
+          <div class="stat-item" data-stat="health_center">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Health Centers</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item" data-stat="free_clinic">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Free Clinics</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item" data-stat="health_dept">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Health Depts</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item" data-stat="pharmacy">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Pharmacies</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item" data-stat="urgent_care">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Urgent Care</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item" data-stat="hospital">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Hospitals</span>
+          </div>
+        </div>
+      </div>
+
+      </div>
+
+  </div>
+
+  <div id="mobile-fab-bar" class="mobile-only">
+    <button type="button" id="mobile-filters-btn" class="mobile-fab-pill" data-mobile-filters-open aria-expanded="true">Filters</button>
+    <button type="button" id="mobile-show-results-btn" class="mobile-fab-pill hidden">Show results</button>
+  </div>
+
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop hidden" aria-hidden="true"></div>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" aria-hidden="true">↑ Top</button>
+
+  <div id="snap-modal" class="tour" hidden>
+    <div class="tour-backdrop" data-snap-close></div>
+    <div class="tour-card snap-estimate" id="snap-estimate" role="dialog" aria-modal="true" aria-labelledby="snap-estimate-title">
+      <p class="field-label" id="snap-estimate-title">Can I get SNAP?</p>
+      <label class="snap-estimate-field" for="snap-size">
+        <span class="field-label">People in your home</span>
+        <select id="snap-size">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+        </select>
+      </label>
+      <label class="snap-estimate-field" for="snap-income">
+        <span class="field-label">Gross monthly income</span>
+        <input id="snap-income" type="text" inputmode="decimal" autocomplete="off" />
+      </label>
+      <button type="button" class="btn-primary" id="snap-check">Check</button>
+      <p id="snap-result" class="snap-estimate-result" role="status"></p>
+      <p class="snap-estimate-note">An estimate, not a decision. Only DSS decides.</p>
+      <details class="snap-sources">
+        <summary>Where this comes from</summary>
+        <ul id="snap-cite"></ul>
+      </details>
+      <p class="snap-estimate-links">
+        <a class="nav-btn" href="https://epass.nc.gov">Apply at ePASS</a>
+      </p>
+      <p id="snap-dss" class="snap-estimate-dss"></p>
+      <button type="button" class="sidebar-tool-btn" data-snap-close>Close</button>
+    </div>
+  </div>
+
+  <script defer src="saved-places.js?v=6c6414f6fa"></script>
+  <script defer src="hours-status.js?v=426ad2b57b"></script>
+  <script defer src="snap-estimate.js?v=4b2cd20aac"></script>
+  <script defer src="tooltips.js?v=88b6353dad"></script>
+  <script defer src="preferences.js?v=86f7b97ab3"></script>
+  <script defer src="vendor/leaflet/leaflet.js"></script>
+  <script defer src="data-sources.js?v=4c002dc646"></script>
+  <script defer src="app.js?v=df6bb5e738"></script>
+  <script defer src="explorer-mobile.js?v=2925e56e9e"></script>
+  <script defer src="back-to-top.js?v=e925b2e174"></script>
+</body>
+</html>
