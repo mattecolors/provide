@@ -1,9 +1,11 @@
 # Provide
 
+![Provide Explorer](assets/explorer-preview.png)
+
 Provide is a free public web map of food, drinking water, and healthcare resources in North Carolina. A user enters a street address or ZIP code, chooses a 2, 5, or 10 mile radius, and gets a list and a map of nearby resources with hours, phone numbers, directions, and the nearest bus stop. Three map overlays show conditions that limit access: low food access by census tract (USDA), drinking water violations by community water system (EPA), and social vulnerability by census tract (CDC) with a count of safety-net providers in each tract. A volunteering section lists shifts at food, water, and health organizations, collected daily and reviewed before publication.
 
 - Live site: https://provide-nc.org/
-- Source: https://github.com/sohumvajaria/Provide
+- Source: https://github.com/mattecolors/provide
 
 The site is static HTML, CSS, and JavaScript with no build step and no server-side code. All data is bundled as JSON and GeoJSON files produced by the Node.js scripts in this repository. The project was built for the Congressional App Challenge by four North Carolina high school students (see Team).
 
@@ -246,4 +248,4 @@ Contact: https://provide-nc.org/contact-us.html
 
 ## License
 
-This repository does not yet include a license file. `package.json` declares ISC.
+MIT. See [LICENSE](LICENSE).
